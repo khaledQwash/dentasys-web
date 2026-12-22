@@ -4,7 +4,8 @@ Static pages for the clinic, served with GitHub Pages.
 
 | Page | What it shows |
 |------|---------------|
-| `/` | Booking request form, address and contact buttons |
+| `/` | Welcome page: services, contact buttons and a link to the booking form |
+| `/book/` | Booking request form |
 | `/a/?t=<token>` | One appointment card with a countdown (opened from the QR code or the WhatsApp link) |
 
 The form sends requests to the Edge Function `booking-request` (it checks the data and the limits).

@@ -3,82 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://challenges.cloudflare.com; connect-src https://*.supabase.co https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Pure Dental</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="عيادة Pure Dental لطب الأسنان في النصيرات. احجز موعدك بسهولة.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pure Dental - عيادة طب الأسنان">
+  <meta property="og:description" content="ابتسامتك تستحق أفضل رعاية. احجز موعدك بسهولة.">
+  <meta property="og:url" content="https://khaledqwash.github.io/dentasys-web/">
+  <meta property="og:image" content="https://khaledqwash.github.io/dentasys-web/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ar_AR">
+  <title>Pure Dental - عيادة طب الأسنان</title>
   <link rel="icon" href="assets/tooth.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <main class="page">
     <header class="brand">
-      <svg class="brand-logo" viewBox="0 0 108 108" aria-hidden="true">
-        <rect width="108" height="108" rx="24"/>
-        <g transform="translate(24.24,85.899) scale(0.062)"><path d="M680-875q66 0 113 47t47 113q0 11-1.5 29.5T834-643l-55 403q-5 41-36 63.5T677-154q-21 0-41-9t-34-29L495-348q-2-3-6.5-5t-9.5-2q-2 0-16 9L359-195q-14 21-35 31t-43 10q-35 0-65.5-22.5T180-241l-54-402q-3-24-4.5-42.5T120-715q0-66 47-113t113-47q36 0 57.5 9.5T379-845q20 11 42.5 20.5T480-815q36 0 58.5-9.5T581-845q20-11 42-20.5t57-9.5Z"/></g>
-      </svg>
-      <span class="brand-name" id="clinic-name"></span>
+      <a class="brand-link" href="./">
+        <svg class="brand-logo" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24"/>
+          <g transform="translate(24.24,85.899) scale(0.062)"><path d="M680-875q66 0 113 47t47 113q0 11-1.5 29.5T834-643l-55 403q-5 41-36 63.5T677-154q-21 0-41-9t-34-29L495-348q-2-3-6.5-5t-9.5-2q-2 0-16 9L359-195q-14 21-35 31t-43 10q-35 0-65.5-22.5T180-241l-54-402q-3-24-4.5-42.5T120-715q0-66 47-113t113-47q36 0 57.5 9.5T379-845q20 11 42.5 20.5T480-815q36 0 58.5-9.5T581-845q20-11 42-20.5t57-9.5Z"/></g>
+        </svg>
+        <span class="brand-name" id="clinic-name"></span>
+      </a>
     </header>
 
-    <section class="card" id="form-card">
-      <h1>طلب موعد</h1>
-      <p class="muted">اترك بياناتك وسنتواصل معك عبر واتساب لتأكيد الموعد.</p>
-
-      <form id="booking-form" class="form" novalidate>
-        <label class="field">
-          <span class="label">الاسم الكامل</span>
-          <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="100" required>
-          <span class="error" id="full-name-error" hidden></span>
-        </label>
-
-        <label class="field">
-          <span class="label">رقم الواتساب</span>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"
-                 placeholder="0599123456" maxlength="20" required>
-          <span class="error" id="phone-error" hidden></span>
-        </label>
-
-        <label class="field">
-          <span class="label">اليوم المناسب لك</span>
-          <select id="day" name="preferred_day" required></select>
-        </label>
-
-        <fieldset class="field">
-          <legend class="label">الفترة</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="period" value="MORNING" checked><span>صباحاً</span></label>
-            <label class="choice"><input type="radio" name="period" value="EVENING"><span>مساءً</span></label>
-          </div>
-        </fieldset>
-
-        <label class="field">
-          <span class="label">سبب الزيارة (اختياري)</span>
-          <textarea id="reason" name="reason" rows="3" maxlength="300"></textarea>
-        </label>
-
-        <!-- Left empty by people; simple bots fill it -->
-        <div class="trap" aria-hidden="true">
-          <label>Website <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <div id="turnstile" class="turnstile" hidden></div>
-
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn-primary" id="submit" type="submit">إرسال الطلب</button>
-        <p class="note">بياناتك تُستخدم للتواصل بخصوص موعدك فقط.</p>
-      </form>
+    <section class="hero">
+      <h1>ابتسامتك تستحق أفضل رعاية</h1>
+      <p>رعاية متكاملة لأسنانك وأسنان عائلتك، بأيدٍ خبيرة وأجواء مريحة.</p>
+      <a class="btn btn-primary btn-large" href="book/">احجز موعدك</a>
     </section>
 
-    <section class="card center" id="done-card" hidden>
-      <div class="done-icon" aria-hidden="true">✓</div>
-      <h1>استلمنا طلبك</h1>
-      <p class="muted">سنتواصل معك قريباً عبر واتساب على الرقم <bdi id="done-phone" dir="ltr"></bdi> لتأكيد الموعد.</p>
-      <button class="btn" id="again" type="button">إرسال طلب آخر</button>
+    <section class="services-section">
+      <h2>خدماتنا</h2>
+      <ul class="services">
+        <li>فحص واستشارة</li>
+        <li>تنظيف الأسنان</li>
+        <li>حشوات تجميلية</li>
+        <li>علاج العصب</li>
+        <li>خلع الأسنان</li>
+        <li>تركيبات وتيجان</li>
+        <li>تقويم الأسنان</li>
+        <li>أسنان الأطفال</li>
+      </ul>
     </section>
 
     <section class="clinic">
+      <h2>تواصل معنا</h2>
       <p class="clinic-address" id="clinic-address"></p>
       <div class="actions">
-        <a class="btn btn-primary" id="call">اتصال بالعيادة</a>
+        <a class="btn" id="call">اتصال بالعيادة</a>
         <a class="btn" id="whatsapp" target="_blank" rel="noopener">واتساب</a>
       </div>
     </section>
@@ -86,6 +61,5 @@
 
   <script src="assets/config.js"></script>
   <script src="assets/common.js"></script>
-  <script src="assets/booking.js"></script>
 </body>
 </html>
