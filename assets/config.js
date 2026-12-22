@@ -8,6 +8,7 @@ window.DENTASYS = {
   supabaseUrl: "https://oiauhneutiybjpqniiqx.supabase.co",
   publishableKey: "sb_publishable_mI-NtDoctwj9gK0u9xlquw_UiC-BpOg",
   timeZone: "Asia/Gaza",
+  turnstileSiteKey: "0x4AAAAAAG80m70w5PyozkPV",
   clinic: {
     name: "Pure Dental",
     phone: "0597837958",
