@@ -8,6 +8,7 @@
 
   var cfg = window.DENTASYS;
   var TOKEN_PATTERN = /^[0-9a-f]{32}$/;
+  var SAVED_KEY = "dentasys.myAppointment";   // read by common.js for the "my appointment" link
   var LOCALE = "ar-u-nu-latn";            // Arabic names, Latin digits (like the app)
   var REFRESH_MS = 60 * 1000;             // pick up a cancellation or a new time
 
@@ -68,20 +69,38 @@
       });
   }
 
+  /** Remember this card on this phone until the appointment ends, so the clinic pages can link back to it. */
+  function remember(until) {
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ t: token, until: until }));
+    } catch (e) { /* storage not available */ }
+  }
+
+  function forget() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(SAVED_KEY) || "null");
+      if (saved && saved.t === token) localStorage.removeItem(SAVED_KEY);
+    } catch (e) { /* storage not available */ }
+  }
+
   function render(data) {
     loadedOnce = true;
     if (!data) {
       card = null;
+      forget();
       show("invalid");
       return;
     }
     if (data.status === "CANCELLED" || data.status === "EXPIRED") {
       card = null;
+      forget();
       show(data.status.toLowerCase());
       return;
     }
 
     card = data;
+    if (data.status === "SCHEDULED") remember(data.ends_at);
+    else forget();
     clockOffset = Date.parse(data.server_time) - Date.now();
 
     var start = Date.parse(data.starts_at);
