@@ -12,8 +12,6 @@ window.DENTASYS = {
     name: "Pure Dental",
     phone: "0597837958",
     whatsapp: "970597837958",
-    address: "النصيرات - الشارع العام - مقابل مول أبو دلال",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent("النصيرات الشارع العام مول أبو دلال")
+    address: "النصيرات - الشارع العام - مقابل مول أبو دلال"
   }
 };

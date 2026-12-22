@@ -19,5 +19,4 @@
   setText("clinic-phone", clinic.phone);
   setLink("call", "tel:" + clinic.phone);
   setLink("whatsapp", "https://wa.me/" + clinic.whatsapp);
-  setLink("maps", clinic.mapsUrl);
 })();
