@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>بطاقة الموعد</title>
+  <link rel="icon" href="../assets/tooth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <svg class="brand-logo" viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24"/>
+        <g transform="translate(24.24,85.899) scale(0.062)"><path d="M680-875q66 0 113 47t47 113q0 11-1.5 29.5T834-643l-55 403q-5 41-36 63.5T677-154q-21 0-41-9t-34-29L495-348q-2-3-6.5-5t-9.5-2q-2 0-16 9L359-195q-14 21-35 31t-43 10q-35 0-65.5-22.5T180-241l-54-402q-3-24-4.5-42.5T120-715q0-66 47-113t113-47q36 0 57.5 9.5T379-845q20 11 42.5 20.5T480-815q36 0 58.5-9.5T581-845q20-11 42-20.5t57-9.5Z"/></g>
+      </svg>
+      <span class="brand-name" id="clinic-name"></span>
+    </header>
+
+    <section class="card center" data-state="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="muted">جارٍ تحميل موعدك…</p>
+    </section>
+
+    <section class="card" data-state="appointment" hidden>
+      <p class="hello" id="hello"></p>
+      <p class="doctor" id="doctor"></p>
+      <div class="when">
+        <span class="badge" id="today-badge" hidden>اليوم</span>
+        <p class="date" id="date"></p>
+        <p class="time" id="time" dir="rtl"></p>
+      </div>
+      <div class="countdown" id="countdown">
+        <p class="countdown-title">متبقٍّ على موعدك</p>
+        <div class="units" dir="rtl">
+          <div class="unit" id="unit-days"><span id="cd-days">0</span><small>يوم</small></div>
+          <div class="unit"><span id="cd-hours">00</span><small>ساعة</small></div>
+          <div class="unit"><span id="cd-minutes">00</span><small>دقيقة</small></div>
+          <div class="unit"><span id="cd-seconds">00</span><small>ثانية</small></div>
+        </div>
+      </div>
+      <p class="status-note" id="status-note" hidden></p>
+    </section>
+
+    <section class="card center" data-state="cancelled" hidden>
+      <h1>تم إلغاء هذا الموعد</h1>
+      <p class="muted">للحجز من جديد تواصل مع العيادة.</p>
+    </section>
+
+    <section class="card center" data-state="expired" hidden>
+      <h1>انتهى هذا الموعد</h1>
+      <p class="muted">هذا الرابط خاص بموعد سابق.</p>
+    </section>
+
+    <section class="card center" data-state="invalid" hidden>
+      <h1>الرابط غير صالح</h1>
+      <p class="muted">تأكد من فتح الرابط كاملاً كما وصلك من العيادة.</p>
+    </section>
+
+    <section class="card center" data-state="error" hidden>
+      <h1>تعذّر تحميل الموعد</h1>
+      <p class="muted">تحقق من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+      <button class="btn btn-primary" id="retry" type="button">إعادة المحاولة</button>
+    </section>
+
+    <section class="clinic">
+      <p class="clinic-address" id="clinic-address"></p>
+      <div class="actions">
+        <a class="btn btn-primary" id="call">اتصال بالعيادة</a>
+        <a class="btn" id="whatsapp" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn" id="maps" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      </div>
+      <p class="hint">إذا لم تتمكن من الحضور، يرجى إبلاغ العيادة مسبقاً.</p>
+    </section>
+  </main>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/card.js"></script>
+</body>
+</html>
