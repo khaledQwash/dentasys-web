@@ -414,3 +414,89 @@ textarea {
   font-weight: 700;
   line-height: 56px;
 }
+
+/* Links */
+a {
+  color: var(--primary-dark);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "→ ";
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+/* Home page */
+.hero {
+  padding: 28px 20px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.hero .btn-primary {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--primary-dark);
+}
+
+.btn-large {
+  padding: 14px 16px;
+  font-size: 18px;
+}
+
+.services-section {
+  margin-top: 24px;
+}
+
+/* Services: a plain list, like a printed clinic menu */
+.services {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(31, 42, 55, 0.08);
+}
+
+.services li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.services li:last-child {
+  border-bottom: 0;
+}
+
+.clinic h2 {
+  margin-top: 8px;
+}
